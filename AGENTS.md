@@ -48,15 +48,18 @@ The computer and the TV must be on the same network.
    adb -s <ip>:5555 shell settings put secure screensaver_components com.ayhankorkmaz.loca/.dream.ArtDream
    adb -s <ip>:5555 shell settings put secure screensaver_enabled 1
    adb -s <ip>:5555 shell cmd package set-home-activity com.ayhankorkmaz.loca/.MainActivity
-   adb -s <ip>:5555 shell am start -n com.ayhankorkmaz.loca/.MainActivity
+   adb -s <ip>:5555 shell cmd role add-role-holder android.app.role.HOME com.ayhankorkmaz.loca
    ```
+   Then do the HOME check in step 6 yourself (install.sh does it automatically).
    Some of these may fail on some devices (for example `appops` or the screensaver on Fire TV). Loca still works; tell the user what didn't apply.
-6. **Check.** Ask the user to press HOME. You can also look yourself: `adb -s <ip>:5555 exec-out screencap -p > loca.png`.
-7. **HOME still opens the old launcher?** List launchers:
-   `adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.HOME`.
-   Only with the user's OK, disable the one that keeps taking over: `adb shell pm disable-user --user 0 <package>`.
-   Tell them how to undo it: `adb shell pm enable <package>`. Never uninstall system packages, and never disable
-   the stock launcher if Loca isn't set and working yet.
+6. **Check what HOME really opens.** `adb shell input keyevent HOME`, wait 3 s, then
+   `adb shell dumpsys activity activities | grep -m1 mResumedActivity`. It must show `com.ayhankorkmaz.loca`.
+7. **HOME still opens the stock home screen?** Expected on many Android TV 11+ devices (Mi TV Stick 4K, Google TV, Android 12 emulator):
+   while the stock launcher (`com.google.android.tvlauncher`, `com.google.android.apps.tv.launcherx`...) is enabled, Android sends HOME to it
+   no matter which home app is set. The only fix is to disable it. Tell the user this in one or two sentences, and that removing Loca
+   later (uninstall.sh, or you following "Removing Loca") turns it back on and returns the TV to its original state. With their OK:
+   `adb shell pm disable-user --user 0 <package>`, set Loca as home again (the two lines above) and repeat step 6.
+   Never uninstall system packages. (install.sh does this automatically; `--keep-launcher` skips it.)
 8. **Tell the user what's next:** ⚙ Settings is at the end of the app row (order, hide apps, cards, language, screensaver; System & backup has Android's own TV settings, since many remotes have no settings button);
    the QR on the Board card opens the phone page for notes and backup. The name shown on screen can be set by
    pressing OK on the greeting line.
@@ -88,7 +91,7 @@ On Windows, or to understand what happens, do them by hand:
    `adb exec-out screencap -p > home.png`). Tell the user what you changed (screensaver reset, which launchers re-enabled, Loca removed) and that they can
    turn off USB/network debugging in Developer options now. Then `adb disconnect`.
 
-Without a computer the user can remove it on the TV: ⚙ Settings (end of Loca's app row) > System & backup > Uninstall Loca. Loca hides that button and shows a warning when it is the only home screen left; then steps 4 to 6 from a computer are needed.
+Without a computer the user can remove it on the TV: ⚙ Settings (end of Loca's app row) > System & backup > Uninstall Loca. Loca hides that button and shows a warning when it is the only home screen left (the usual case on Android TV 11+, where the stock launcher had to be disabled); then steps 4 to 6 from a computer are needed, because only ADB can turn the stock launcher back on.
 
 ## Working on the code
 
