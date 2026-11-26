@@ -28,10 +28,10 @@ ADB kurulu bir bilgisayar ve aynı ağdaki TV gerekiyor.
 
 1. TV'de: **Ayarlar > Cihaz Tercihleri > Hakkında**, **Derleme**ye yedi kez bas, geliştirici seçenekleri açılır. Sonra **Geliştirici seçenekleri > USB hata ayıklama** (cihazda varsa **Ağ üzerinden hata ayıklama** da).
 2. [Releases](../../releases) sayfasından `Loca-x.y.z.apk` dosyasını indirip `install.sh`'nin yanına koy ya da kendin derle.
-3. Çalıştır:
+3. APK ile `install.sh`'nin olduğu klasörde çalıştır:
 
 ```bash
-./kur.sh 192.168.1.20:5555
+bash install.sh 192.168.1.20:5555
 ```
 
 TV'nin IP adresini kullan (Ayarlar > Ağ). Adres vermezsen betik cihazı ağda arar. APK'yı kurar, takvim ve kullanım izinlerini verir, Loca'yı ana ekran ve ekran koruyucu yapar. İlk seferde TV'de çıkan "USB hata ayıklamaya izin verilsin mi?" sorusunu onayla.
@@ -39,7 +39,7 @@ TV'nin IP adresini kullan (Ayarlar > Ağ). Adres vermezsen betik cihazı ağda a
 HOME tuşu hâlâ başka bir launcher'ı açıyorsa onu kapat:
 
 ```bash
-./kur.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
+bash install.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
 ```
 
 ## Ayarlar

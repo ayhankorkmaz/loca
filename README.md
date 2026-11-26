@@ -30,10 +30,10 @@ You need a computer with [ADB](https://developer.android.com/tools/releases/plat
 
 1. On the TV: **Settings > Device Preferences > About**, press **Build** seven times to unlock developer options. Then **Developer options > USB debugging** (and **Network debugging** if your device shows it).
 2. Download `Loca-x.y.z.apk` from [Releases](../../releases) and put it next to `install.sh`, or build it yourself (below).
-3. Run:
+3. Run (from the folder with the APK and `install.sh`):
 
 ```bash
-./install.sh 192.168.1.20:5555
+bash install.sh 192.168.1.20:5555
 ```
 
 Use your TV's IP address (Settings > Network). Without an address the script tries to find the device on the network. The script installs the APK, grants calendar and usage permissions, sets Loca as the home app and the screensaver.
@@ -43,7 +43,7 @@ Accept the "Allow USB debugging?" prompt on the TV the first time.
 If the HOME button still opens another launcher (Projectivy, the stock one), disable it:
 
 ```bash
-./install.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
+bash install.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
 ```
 
 Use `adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.HOME` to see which launchers are installed.
