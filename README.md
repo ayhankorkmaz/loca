@@ -26,11 +26,13 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 
 ## Install with Claude
 
-The easiest way: let an AI coding agent do it. With [Claude Code](https://claude.com/claude-code) (or another agent that can run commands on your computer), say:
+The easiest way: let an AI coding agent do it. With [Claude Code](https://claude.com/claude-code) (or another agent that can run commands on your computer), paste this as is:
 
-> Install Loca from https://github.com/ayhankorkmaz/loca on my Android TV as the home screen. The TV's IP is 192.168.1.20 and USB debugging is on.
+```text
+Clone https://github.com/ayhankorkmaz/loca and install Loca on my Android TV as the home screen, following the CLAUDE.md in that repo. Find the TV on my Wi-Fi yourself and tell me what I need to do on the TV.
+```
 
-It downloads the APK, sets up ADB, connects to the TV, installs Loca and makes it your home screen. The steps it follows are in [CLAUDE.md](CLAUDE.md). You only do two things yourself:
+It finds your TV on the network, downloads the APK, sets up ADB, connects, installs Loca and makes it your home screen. The steps it follows are in [CLAUDE.md](CLAUDE.md). You only do two things yourself:
 
 1. Turn on developer mode on the TV: **Settings > Device Preferences > About**, press **Build** 7 times, then **Developer options > USB debugging**.
 2. Accept the **"Allow USB debugging?"** dialog on the TV when it appears.

@@ -24,11 +24,13 @@ Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun ye
 
 ## Claude ile kur
 
-En kolayı: kurulumu bir yapay zeka kod ajanına bırak. [Claude Code](https://claude.com/claude-code) (ya da bilgisayarında komut çalıştırabilen başka bir ajan) açıp şunu yaz:
+En kolayı: kurulumu bir yapay zeka kod ajanına bırak. [Claude Code](https://claude.com/claude-code) (ya da bilgisayarında komut çalıştırabilen başka bir ajan) açıp şunu olduğu gibi yapıştır:
 
-> https://github.com/ayhankorkmaz/loca adresindeki Loca'yı Android TV'me ana ekran olarak kur. TV'nin IP'si 192.168.1.20, USB hata ayıklama açık.
+```text
+https://github.com/ayhankorkmaz/loca reposunu indir ve içindeki CLAUDE.md'ye göre Loca'yı Android TV'me ana ekran olarak kur. TV'yi Wi-Fi ağımda kendin bul, TV'de benim yapmam gerekenleri söyle.
+```
 
-APK'yı indirir, ADB'yi kurar, TV'ye bağlanır, Loca'yı kurup ana ekran yapar. İzlediği adımlar [CLAUDE.md](CLAUDE.md) içinde. Sana kalan iki iş var:
+TV'ni ağda kendisi bulur, APK'yı indirir, ADB'yi kurar, Loca'yı kurup ana ekran yapar. İzlediği adımlar [CLAUDE.md](CLAUDE.md) içinde. Sana kalan iki iş var:
 
 1. TV'de geliştirici modunu aç: **Ayarlar > Cihaz Tercihleri > Hakkında**, **Derleme**'ye 7 kez bas, sonra **Geliştirici seçenekleri > USB hata ayıklama**.
 2. TV'de çıkan **"USB hata ayıklamaya izin verilsin mi?"** sorusunu onayla.
