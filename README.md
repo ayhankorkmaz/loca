@@ -10,7 +10,7 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 
 ## Features
 
-- **Your apps, your order.** Reorder with the remote, hide the ones you never open, or sort by most used or A to Z.
+- **Your apps, your order.** Reorder with the remote, hide the ones you never open, or sort by most used or A to Z. Xiaomi's own system apps never show up.
 - **A hero card that knows the time of day.** Loca opens on the app you usually watch at this hour ("Your Thursday evening pick") and shows this week's watch time.
 - **Markets.** Up to 8 tickers with intraday sparklines: indices, FX, gold, crypto, any Yahoo Finance symbol or Borsa Istanbul stock.
 - **Weather.** Tonight and tomorrow, with a soft rain or snow animation when it's actually raining or snowing.

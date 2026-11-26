@@ -69,6 +69,7 @@ object AppsRepo {
         return infos
             .distinctBy { it.activityInfo.packageName }
             .filter { it.activityInfo.packageName != ctx.packageName && it.activityInfo.packageName !in homePackages(ctx) }
+            .filterNot { isVendorApp(it.activityInfo.packageName) }
             .map { ri ->
                 val pkg = ri.activityInfo.packageName
                 val label = ri.loadLabel(pm).toString()
@@ -80,6 +81,11 @@ object AppsRepo {
             .sortedWith(compareBy({ it.first }, { it.second.lowercase(tr) }))
             .map { it.third }
     }
+
+    /** Xiaomi'nin kendi uygulamaları (Miracast, PatchWall, Mi servisleri...) satırda hiç görünmez, ayarlarda da listelenmez. */
+    private val vendorPrefixes = listOf("com.xiaomi.", "com.mitv.", "com.miui.", "com.duokan.")
+
+    fun isVendorApp(pkg: String) = vendorPrefixes.any { pkg.startsWith(it) }
 
     /** Ana ekran (launcher) uygulamaları: satırda ve "en çok açılan" hesabında yer almazlar. */
     fun homePackages(ctx: Context): Set<String> =

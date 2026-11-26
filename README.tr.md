@@ -10,7 +10,7 @@ Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun ye
 
 ## Özellikler
 
-- **Uygulamalar senin sıranla.** Kumandayla taşı, hiç açmadıklarını gizle ya da en çok kullanılana veya alfabeye göre dizdir.
+- **Uygulamalar senin sıranla.** Kumandayla taşı, hiç açmadıklarını gizle ya da en çok kullanılana veya alfabeye göre dizdir. Xiaomi'nin kendi sistem uygulamaları hiç görünmez.
 - **Saate göre öne çıkan kart.** Loca o saatte genelde açtığın uygulamayla açılır ("Perşembe akşamı klasiği") ve bu haftaki izleme süresini gösterir.
 - **Piyasa.** En fazla 8 kalem, gün içi eğriyle: döviz, gram altın, BIST, kripto, hisse kodu ya da herhangi bir Yahoo Finance sembolü.
 - **Hava.** Bu gece ve yarın; gerçekten yağıyorsa ekranda hafif yağmur ya da kar.
