@@ -23,9 +23,21 @@ Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun ye
 - **Türkçe ve İngilizce.** Cihaz dilini izler ya da birini seçersin.
 - **Hesap yok, API anahtarı yok, takip yok.**
 
+## Kurmadan önce
+
+Loca bir hobi projesi ve olduğu gibi paylaşılıyor. Lütfen önce bunu oku.
+
+- **Biraz teknik bilgi ister.** TV'de geliştirici seçeneklerini ve hata ayıklamayı açarsın, bilgisayardan komut çalıştırırsın ya da bunu bir yapay zeka ajanına yaptırırsın.
+- **TV'nin sistem ayarlarını değiştirir:** ana ekran uygulamasını, ekran koruyucuyu ve HOME tuşunu alan bir erişilebilirlik servisini (**Loca: HOME tuşu**). Kaldırınca hepsi geri alınır (bkz. [Kaldırma](#kaldırma)). Xiaomi Mi TV Stick 4K (Android TV 11) ve Android TV emülatöründe denendi; başka cihaz ve Android sürümleri farklı davranabilir.
+- **İş bitince hata ayıklamayı kapat.** Ağ üzerinden hata ayıklama açıkken Wi-Fi'ndeki herhangi bir cihaz TV'ye bağlanmayı isteyebilir. Geliştirici seçeneklerinden USB hata ayıklamayı ve ağ üzerinden hata ayıklamayı kapat. Yalnız Loca'yı bilgisayardan güncellemek ya da kaldırmak için yeniden açman gerekir.
+- **Yapay zeka ajanı bilgisayarında gerçek komutlar çalıştırır.** Ne yapacağını oku, her adımı sen onayla.
+- **Telefon panosu** ev ağında çalışan küçük bir web sunucusudur; yalnız TV'nde görünen 4 haneli kodla korunur.
+- **Garanti yok, sorumluluk kabul edilmez.** Loca'yı kurmak ve kullanmak kendi sorumluluğundadır. Ortaya çıkabilecek hiçbir sorun, veri kaybı ya da zarardan geliştirici sorumlu tutulamaz. Bkz. [MIT lisansı](LICENSE).
+- Loca bağımsız bir projedir; Xiaomi, Google ya da herhangi bir yayın servisiyle bağı yoktur, onlar tarafından desteklenmez. Adlar ve logolar sahiplerine aittir.
+
 ## Claude ile kur
 
-En kolayı: kurulumu bir yapay zeka kod ajanına bırak. [Claude Code](https://claude.com/claude-code) (ya da bilgisayarında komut çalıştırabilen başka bir ajan) açıp şunu olduğu gibi yapıştır:
+Önce [Kurmadan önce](#kurmadan-önce) bölümünü oku. En kolayı: kurulumu bir yapay zeka kod ajanına bırak. [Claude Code](https://claude.com/claude-code) (ya da bilgisayarında komut çalıştırabilen başka bir ajan) açıp şunu olduğu gibi yapıştır:
 
 ```text
 https://github.com/ayhankorkmaz/loca reposunu indir ve içindeki CLAUDE.md'ye göre Loca'yı Android TV'me ana ekran olarak kur. TV'yi Wi-Fi ağımda kendin bul, TV'de benim yapmam gerekenleri söyle.

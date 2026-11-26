@@ -25,9 +25,21 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 
 ![Settings](docs/screenshots/settings-en.png)
 
+## Before you install
+
+Loca is a hobby project, shared as is. Please read this first.
+
+- **It takes some technical comfort.** You turn on developer options and debugging on your TV and run commands from a computer, or let an AI agent run them for you.
+- **It changes system settings on your TV:** the home app, the screensaver, and an accessibility service (**Loca: HOME button**) that takes the HOME button. Uninstalling undoes all of it (see [Uninstall](#uninstall)). It has been tested on a Xiaomi Mi TV Stick 4K (Android TV 11) and the Android TV emulator; other devices and Android versions may behave differently.
+- **Turn debugging off when you're done.** While network debugging is on, any device on your Wi-Fi can ask to connect to the TV. Go to Developer options and switch off USB debugging and network debugging. You only need them again to update or remove Loca from a computer.
+- **An AI agent runs real commands on your computer.** Read what it's about to do and approve each step.
+- **The phone board** is a small web server on your home network, protected by a 4-digit code shown only on your TV.
+- **No warranty, no liability.** You install and use Loca at your own risk. The author is not responsible for any problem, data loss or damage that results. See the [MIT license](LICENSE).
+- Loca is an independent project, not affiliated with or endorsed by Xiaomi, Google or any streaming service. Their names and logos belong to their owners.
+
 ## Install with Claude
 
-The easiest way: let an AI coding agent do it. With [Claude Code](https://claude.com/claude-code) (or another agent that can run commands on your computer), paste this as is:
+Read [Before you install](#before-you-install) first. The easiest way: let an AI coding agent do it. With [Claude Code](https://claude.com/claude-code) (or another agent that can run commands on your computer), paste this as is:
 
 ```text
 Clone https://github.com/ayhankorkmaz/loca and install Loca on my Android TV as the home screen, following the CLAUDE.md in that repo. Find the TV on my Wi-Fi yourself and tell me what I need to do on the TV.

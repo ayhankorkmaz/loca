@@ -4,7 +4,10 @@ Loca is an Android TV home screen (launcher). Package `com.ayhankorkmaz.loca`, K
 Most people opening this repo with an agent want one thing: **install Loca on their TV**. Follow the steps below.
 The user's prompt usually has no IP address or device details on purpose: find the TV yourself, ask only when you can't.
 Talk to the user in their language. Keep it short: they are probably holding a TV remote.
-Start by telling them, in two or three lines, the two things they'll do on the TV (developer mode, accepting the dialog), then begin.
+Before doing anything, show the user the short version of README's "Before you install" in their language: it changes system settings
+on the TV (home app, screensaver, the "Loca: HOME button" accessibility service), uninstalling undoes it, it was tested on a Mi TV Stick 4K
+and may behave differently elsewhere, debugging should be switched off afterwards, and it comes with no warranty (MIT, at their own risk).
+Continue only after they agree. Then tell them, in two or three lines, the two things they'll do on the TV (developer mode, accepting the dialog), and begin.
 
 ## Installing Loca on the user's TV
 
@@ -65,7 +68,8 @@ The computer and the TV must be on the same network.
 7. **Only if HOME still opens the stock launcher** with the service bound: tell the user, and with their OK disable it
    (`adb shell pm disable-user --user 0 <package>`), set Loca as home again and repeat step 6. Removing Loca turns it back on.
    Never uninstall system packages. (`install.sh --keep-launcher` never disables anything.)
-8. **Tell the user what's next:** ⚙ Settings is at the end of the app row (order, hide apps, cards, language, screensaver; System & backup has Android's own TV settings, since many remotes have no settings button);
+8. **Remind them to switch debugging off:** Developer options > USB debugging and network debugging off (needed again only to update or remove Loca from a computer). Then `adb disconnect`.
+9. **Tell the user what's next:** ⚙ Settings is at the end of the app row (order, hide apps, cards, language, screensaver; System & backup has Android's own TV settings, since many remotes have no settings button);
    the QR on the Board card opens the phone page for notes and backup. The name shown on screen can be set by
    pressing OK on the greeting line.
 
