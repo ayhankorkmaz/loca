@@ -1,0 +1,105 @@
+# Loca
+
+**A calm, personal home screen for Android TV.** Built for the Xiaomi Mi TV Stick 4K, works on most Android TV / Google TV devices.
+
+[Türkçe](README.tr.md)
+
+![Loca home screen](docs/screenshots/home-en.png)
+
+The stock launcher is a wall of ads and rows you never asked for. Loca replaces it with one screen that shows what you actually look at: the time, a few market tickers, the weather, tomorrow's calendar, a note from someone at home, and your apps in the order you choose.
+
+## Features
+
+- **Your apps, your order.** Reorder with the remote, hide the ones you never open, or sort by most used or A to Z.
+- **A hero card that knows the time of day.** Loca opens on the app you usually watch at this hour ("Your Thursday evening pick") and shows this week's watch time.
+- **Markets.** Up to 8 tickers with intraday sparklines: indices, FX, gold, crypto, any Yahoo Finance symbol or Borsa Istanbul stock.
+- **Weather.** Tonight and tomorrow, with a soft rain or snow animation when it's actually raining or snowing.
+- **Calendar.** Today's remaining events and tomorrow's, from the Google account on the device.
+- **Family board.** Scan the QR with your phone, write a note, and it pops up on the TV. Works only on your home Wi-Fi, protected by a code.
+- **Screensaver.** Public-domain paintings (Van Gogh, Hokusai, Monet, Osman Hamdi Bey...) or a quiet drifting clock.
+- **Settings on the TV.** ⚙ Settings sits at the end of the app row: order, hide, home-screen cards, slogans, language, °C/°F, 12/24h, screensaver.
+- **Backup.** Download your settings as JSON from your phone and restore them after a reset.
+- **Turkish and English.** Follows the device language, or pick one.
+- **No accounts, no API keys, no tracking.**
+
+![Settings](docs/screenshots/settings-en.png)
+
+## Install
+
+You need a computer with [ADB](https://developer.android.com/tools/releases/platform-tools) and the TV on the same network.
+
+1. On the TV: **Settings > Device Preferences > About**, press **Build** seven times to unlock developer options. Then **Developer options > USB debugging** (and **Network debugging** if your device shows it).
+2. Download `Loca-x.y.z.apk` from [Releases](../../releases) and put it next to `install.sh`, or build it yourself (below).
+3. Run:
+
+```bash
+./install.sh 192.168.1.20:5555
+```
+
+Use your TV's IP address (Settings > Network). Without an address the script tries to find the device on the network. The script installs the APK, grants calendar and usage permissions, sets Loca as the home app and the screensaver.
+
+Accept the "Allow USB debugging?" prompt on the TV the first time.
+
+If the HOME button still opens another launcher (Projectivy, the stock one), disable it:
+
+```bash
+./install.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
+```
+
+Use `adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.HOME` to see which launchers are installed.
+
+Update by running the same command with a newer APK. Plain `adb install` also works, but Android will then ask you to pick a home app again.
+
+## Settings
+
+| Where | What |
+| --- | --- |
+| TV: ⚙ Settings at the end of the app row | App order and hiding, home-screen cards, name, city, market list, language, units, clock, screensaver, reset |
+| Phone: scan the QR on the board card | Notes, name, city, market list, card slogans, backup and restore |
+
+Market list examples: `SP500, NASDAQ, BTC, ETH`, `USD, EUR, ALTIN, BIST100, THYAO`, `AAPL, MSFT, EURUSD=X`. In Turkish, `USD` and `EUR` mean against the lira and a bare stock code is a Borsa Istanbul stock.
+
+## Data sources
+
+All free and keyless. Nothing is sent anywhere else.
+
+- Markets: Yahoo Finance chart endpoint (unofficial, may be delayed). Gram gold = gold futures (GC=F) × USD/TRY ÷ 31.10.
+- Weather: [Open-Meteo](https://open-meteo.com). Location: the city you set, otherwise approximate IP location from ipapi.co.
+- Paintings: Wikimedia Commons (public domain).
+- Calendar and name: the Google account already on the device.
+
+## Build
+
+Requires JDK 17 and the Android SDK.
+
+```bash
+./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
+```
+
+Without `keystore.properties` the release APK is signed with the debug key, which is fine for sideloading. To sign with your own key, create `keystore.properties` in the project root (it is git-ignored):
+
+```properties
+storeFile=loca-release.jks
+storePassword=...
+keyAlias=loca
+keyPassword=...
+```
+
+Preview with sample data on an emulator (debug build):
+
+```bash
+adb shell am start -n com.ayhankorkmaz.loca/.MainActivity --ez demo true
+```
+
+Code map: `ui/HomeScreen.kt` (home), `ui/SettingsScreen.kt` (TV settings), `pano/` (phone board web server), `data/Store.kt` (settings and backup), `data/Strings.kt` (all texts; add a language here), `dream/ArtDream.kt` (screensaver).
+
+## Uninstall
+
+```bash
+adb shell pm enable com.spocky.projengmenu         # only if you disabled another launcher
+adb uninstall com.ayhankorkmaz.loca
+```
+
+## License
+
+MIT. Made by [Ayhan Korkmaz](https://x.com/ayhankorkmaz_).

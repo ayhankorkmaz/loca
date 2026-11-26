@@ -1,0 +1,56 @@
+# Loca
+
+**Android TV için sakin, kişisel bir ana ekran.** Xiaomi Mi TV Stick 4K için yazıldı; çoğu Android TV / Google TV cihazında çalışır.
+
+[English](README.md)
+
+![Loca ana ekranı](docs/screenshots/home-tr.png)
+
+Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun yerine tek bir ekran koyar: saat, birkaç piyasa kartı, hava, yarının takvimi, evden birinin bıraktığı not ve senin seçtiğin sırayla uygulamaların.
+
+## Özellikler
+
+- **Uygulamalar senin sıranla.** Kumandayla taşı, hiç açmadıklarını gizle ya da en çok kullanılana veya alfabeye göre dizdir.
+- **Saate göre öne çıkan kart.** Loca o saatte genelde açtığın uygulamayla açılır ("Perşembe akşamı klasiği") ve bu haftaki izleme süresini gösterir.
+- **Piyasa.** En fazla 8 kalem, gün içi eğriyle: döviz, gram altın, BIST, kripto, hisse kodu ya da herhangi bir Yahoo Finance sembolü.
+- **Hava.** Bu gece ve yarın; gerçekten yağıyorsa ekranda hafif yağmur ya da kar.
+- **Takvim.** Bugünün kalanı ve yarın, cihazdaki Google hesabından.
+- **Aile panosu.** QR'ı telefonla okut, not yaz, TV'de belirsin. Yalnız ev Wi-Fi'sinde ve kodla çalışır.
+- **Ekran koruyucu.** Kamu malı tablolar (Van Gogh, Hokusai, Monet, Osman Hamdi Bey...) ya da yavaşça yer değiştiren sade bir saat.
+- **TV'de ayarlar.** Uygulama satırının sonunda ⚙ Ayarlar: sıra, gizleme, ana ekran kartları, sloganlar, dil, °C/°F, 12/24 saat, ekran koruyucu.
+- **Yedek.** Ayarlarını telefondan JSON olarak indir, sıfırlamadan sonra geri yükle.
+- **Türkçe ve İngilizce.** Cihaz dilini izler ya da birini seçersin.
+- **Hesap yok, API anahtarı yok, takip yok.**
+
+## Kurulum
+
+ADB kurulu bir bilgisayar ve aynı ağdaki TV gerekiyor.
+
+1. TV'de: **Ayarlar > Cihaz Tercihleri > Hakkında**, **Derleme**ye yedi kez bas, geliştirici seçenekleri açılır. Sonra **Geliştirici seçenekleri > USB hata ayıklama** (cihazda varsa **Ağ üzerinden hata ayıklama** da).
+2. [Releases](../../releases) sayfasından `Loca-x.y.z.apk` dosyasını indirip `install.sh`'nin yanına koy ya da kendin derle.
+3. Çalıştır:
+
+```bash
+./kur.sh 192.168.1.20:5555
+```
+
+TV'nin IP adresini kullan (Ayarlar > Ağ). Adres vermezsen betik cihazı ağda arar. APK'yı kurar, takvim ve kullanım izinlerini verir, Loca'yı ana ekran ve ekran koruyucu yapar. İlk seferde TV'de çıkan "USB hata ayıklamaya izin verilsin mi?" sorusunu onayla.
+
+HOME tuşu hâlâ başka bir launcher'ı açıyorsa onu kapat:
+
+```bash
+./kur.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
+```
+
+## Ayarlar
+
+| Nerede | Ne |
+| --- | --- |
+| TV: uygulama satırının sonundaki ⚙ Ayarlar | Sıra ve gizleme, ana ekran kartları, ad, şehir, piyasa listesi, dil, birimler, saat, ekran koruyucu, sıfırlama |
+| Telefon: pano kartındaki QR | Not, ad, şehir, piyasa listesi, kart sloganları, yedek ve geri yükleme |
+
+Derleme, veri kaynakları ve kodun haritası için [README.md](README.md).
+
+## Lisans
+
+MIT. Geliştirici: [Ayhan Korkmaz](https://x.com/ayhankorkmaz_).
