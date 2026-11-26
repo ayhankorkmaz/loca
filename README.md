@@ -17,7 +17,7 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 - **Calendar.** Today's remaining events and tomorrow's, from the Google account on the device.
 - **Family board.** Scan the QR with your phone, write a note, and it pops up on the TV. Works only on your home Wi-Fi, protected by a code.
 - **Screensaver.** Public-domain paintings (Van Gogh, Hokusai, Monet, Osman Hamdi Bey...) or a quiet drifting clock.
-- **Settings on the TV.** ⚙ Settings sits at the end of the app row: order, hide, home-screen cards, slogans, language, °C/°F, 12/24h, screensaver.
+- **Settings on the TV.** ⚙ Settings sits at the end of the app row: order, hide, home-screen cards, slogans, language, °C/°F, 12/24h, screensaver, plus a shortcut to Android's own TV settings (the Mi remote has no settings button).
 - **Backup.** Download your settings as JSON from your phone and restore them after a reset.
 - **Turkish and English.** Follows the device language, or pick one.
 - **No accounts, no API keys, no tracking.**
@@ -69,7 +69,7 @@ Update by running the same command with a newer APK. Plain `adb install` also wo
 
 | Where | What |
 | --- | --- |
-| TV: ⚙ Settings at the end of the app row | App order and hiding, home-screen cards, name, city, market list, language, units, clock, screensaver, reset |
+| TV: ⚙ Settings at the end of the app row | App order and hiding, home-screen cards, name, city, market list, language, units, clock, screensaver, Android TV settings, reset, uninstall |
 | Phone: scan the QR on the board card | Notes, name, city, market list, card slogans, backup and restore |
 
 Market list examples: `SP500, NASDAQ, BTC, ETH`, `USD, EUR, ALTIN, BIST100, THYAO`, `AAPL, MSFT, EURUSD=X`. In Turkish, `USD` and `EUR` mean against the lira and a bare stock code is a Borsa Istanbul stock.
@@ -110,7 +110,7 @@ Code map: `ui/HomeScreen.kt` (home), `ui/SettingsScreen.kt` (TV settings), `pano
 
 ## Uninstall
 
-**On the TV:** Settings > Apps > Loca > Uninstall. HOME goes back to the TV's own home screen. Your Loca settings and notes are deleted with the app.
+**On the TV:** ⚙ Settings (end of the app row) > **System & backup** > **Uninstall Loca**, then confirm. HOME goes back to the TV's other home screen. Your Loca settings and notes are deleted with the app. If Loca is the only home screen left on the TV (another one was disabled at install time), this button is replaced by a warning; use one of the ways below.
 
 **With Claude:** paste this into [Claude Code](https://claude.com/claude-code):
 
@@ -127,8 +127,6 @@ bash uninstall.sh
 It finds the TV, resets the screensaver, turns a disabled launcher back on if nothing else would be left, removes Loca and goes home.
 Add the address (`bash uninstall.sh 192.168.1.20:5555`) if it can't find the TV, or `--enable PACKAGE` to turn a specific launcher back on.
 On Windows: `adb uninstall com.ayhankorkmaz.loca`, plus `adb shell pm enable PACKAGE` for any launcher you disabled.
-
-If you disabled another launcher during install (`--disable`), removing Loca from the TV menu can leave the TV without a home screen; use Claude or `uninstall.sh` instead.
 
 ## License
 

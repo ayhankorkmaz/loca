@@ -112,6 +112,11 @@ interface Strings {
     val developer: String
     val source: String
 
+    val tvSettings: String
+    val tvSettingsHelp: String
+    val uninstallRow: String
+    val uninstallHelp: String
+    fun uninstallBlocked(disabled: String): String
     // Telefon panosu
     val pTitle: String
     val pSent: String
@@ -211,7 +216,7 @@ object Tr : Strings {
     override val secHome = "Ana ekran"
     override val secDream = "Ekran koruyucu"
     override val secLang = "Dil ve birimler"
-    override val secBackup = "Yedek ve hakkında"
+    override val secBackup = "Sistem ve yedek"
     override val backToClose = "Geri tuşu: kapat"
     override val sortTitle = "Sıralama"
     override val sortCustom = "Benim sıram"
@@ -263,6 +268,13 @@ object Tr : Strings {
     override val version = "Sürüm"
     override val developer = "Geliştirici"
     override val source = "Kaynak kod"
+    override val tvSettings = "TV ayarları"
+    override val tvSettingsHelp = "Android'in kendi ayarları: ağ, ses, ekran, uygulamalar, geliştirici seçenekleri."
+    override val uninstallRow = "Loca'yı kaldır"
+    override val uninstallHelp = "Android onay isteyecek. Loca kalkınca HOME tuşu TV'nin diğer ana ekranına döner; ayarların ve notların silinir."
+    override fun uninstallBlocked(disabled: String) =
+        "Loca şu an TV'deki tek ana ekran" + (if (disabled.isNotEmpty()) " ($disabled kapalı)" else "") +
+            ". Buradan kaldırırsan TV ana ekransız kalır. Bilgisayardan kaldır: github.com/ayhankorkmaz/loca > Kaldırma."
 
     override val pTitle = "Panoya yaz"
     override val pSent = "Gönderildi, TV'de görünüyor."
@@ -365,7 +377,7 @@ object En : Strings {
     override val secHome = "Home screen"
     override val secDream = "Screensaver"
     override val secLang = "Language & units"
-    override val secBackup = "Backup & about"
+    override val secBackup = "System & backup"
     override val backToClose = "Back: close"
     override val sortTitle = "Order"
     override val sortCustom = "My order"
@@ -417,6 +429,13 @@ object En : Strings {
     override val version = "Version"
     override val developer = "Developer"
     override val source = "Source code"
+    override val tvSettings = "TV settings"
+    override val tvSettingsHelp = "Android's own settings: network, sound, display, apps, developer options."
+    override val uninstallRow = "Uninstall Loca"
+    override val uninstallHelp = "Android will ask to confirm. HOME then goes to the TV's other home screen; your Loca settings and notes are deleted."
+    override fun uninstallBlocked(disabled: String) =
+        "Loca is the only home screen on this TV" + (if (disabled.isNotEmpty()) " ($disabled is disabled)" else "") +
+            ". Removing it here would leave the TV without one. Remove it from a computer: github.com/ayhankorkmaz/loca > Uninstall."
 
     override val pTitle = "Write on the board"
     override val pSent = "Sent, it's on the TV."

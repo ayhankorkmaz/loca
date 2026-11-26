@@ -57,7 +57,7 @@ The computer and the TV must be on the same network.
    Only with the user's OK, disable the one that keeps taking over: `adb shell pm disable-user --user 0 <package>`.
    Tell them how to undo it: `adb shell pm enable <package>`. Never uninstall system packages, and never disable
    the stock launcher if Loca isn't set and working yet.
-8. **Tell the user what's next:** ⚙ Settings is at the end of the app row (order, hide apps, cards, language, screensaver);
+8. **Tell the user what's next:** ⚙ Settings is at the end of the app row (order, hide apps, cards, language, screensaver; System & backup has Android's own TV settings, since many remotes have no settings button);
    the QR on the Board card opens the phone page for notes and backup. The name shown on screen can be set by
    pressing OK on the greeting line.
 
@@ -88,7 +88,7 @@ On Windows, or to understand what happens, do them by hand:
    `adb exec-out screencap -p > home.png`). Tell the user what you changed (screensaver reset, which launchers re-enabled, Loca removed) and that they can
    turn off USB/network debugging in Developer options now. Then `adb disconnect`.
 
-Without a computer the user can also remove it on the TV: Settings > Apps > Loca > Uninstall. That works unless a home screen was disabled at install time; then they need steps 4 to 6 from a computer.
+Without a computer the user can remove it on the TV: ⚙ Settings (end of Loca's app row) > System & backup > Uninstall Loca. Loca hides that button and shows a warning when it is the only home screen left; then steps 4 to 6 from a computer are needed.
 
 ## Working on the code
 

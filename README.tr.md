@@ -17,7 +17,7 @@ Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun ye
 - **Takvim.** Bugünün kalanı ve yarın, cihazdaki Google hesabından.
 - **Aile panosu.** QR'ı telefonla okut, not yaz, TV'de belirsin. Yalnız ev Wi-Fi'sinde ve kodla çalışır.
 - **Ekran koruyucu.** Kamu malı tablolar (Van Gogh, Hokusai, Monet, Osman Hamdi Bey...) ya da yavaşça yer değiştiren sade bir saat.
-- **TV'de ayarlar.** Uygulama satırının sonunda ⚙ Ayarlar: sıra, gizleme, ana ekran kartları, sloganlar, dil, °C/°F, 12/24 saat, ekran koruyucu.
+- **TV'de ayarlar.** Uygulama satırının sonunda ⚙ Ayarlar: sıra, gizleme, ana ekran kartları, sloganlar, dil, °C/°F, 12/24 saat, ekran koruyucu ve Android'in kendi TV ayarlarına kısayol (Mi kumandasında ayarlar tuşu yok).
 - **Yedek.** Ayarlarını telefondan JSON olarak indir, sıfırlamadan sonra geri yükle.
 - **Türkçe ve İngilizce.** Cihaz dilini izler ya da birini seçersin.
 - **Hesap yok, API anahtarı yok, takip yok.**
@@ -61,14 +61,14 @@ bash install.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
 
 | Nerede | Ne |
 | --- | --- |
-| TV: uygulama satırının sonundaki ⚙ Ayarlar | Sıra ve gizleme, ana ekran kartları, ad, şehir, piyasa listesi, dil, birimler, saat, ekran koruyucu, sıfırlama |
+| TV: uygulama satırının sonundaki ⚙ Ayarlar | Sıra ve gizleme, ana ekran kartları, ad, şehir, piyasa listesi, dil, birimler, saat, ekran koruyucu, Android TV ayarları, sıfırlama, kaldırma |
 | Telefon: pano kartındaki QR | Not, ad, şehir, piyasa listesi, kart sloganları, yedek ve geri yükleme |
 
 Derleme, veri kaynakları ve kodun haritası için [README.md](README.md).
 
 ## Kaldırma
 
-**TV'den:** Ayarlar > Uygulamalar > Loca > Kaldır. HOME tuşu TV'nin kendi ana ekranına döner. Loca'daki ayarların ve notların uygulamayla birlikte silinir.
+**TV'den:** ⚙ Ayarlar (uygulama satırının sonunda) > **Sistem ve yedek** > **Loca'yı kaldır**, sonra onayla. HOME tuşu TV'nin diğer ana ekranına döner. Loca'daki ayarların ve notların uygulamayla birlikte silinir. Loca TV'de kalan tek ana ekransa (kurulumda başka biri kapatılmışsa) bu düğmenin yerinde uyarı görünür; aşağıdaki yollardan birini kullan.
 
 **Claude ile:** [Claude Code](https://claude.com/claude-code)'a şunu olduğu gibi yapıştır:
 
@@ -85,8 +85,6 @@ bash uninstall.sh
 TV'yi bulur, ekran koruyucuyu sıfırlar, başka ana ekran kalmayacaksa kapatılmış olanı geri açar, Loca'yı kaldırır ve ana ekrana döner.
 TV'yi bulamazsa adresi ver (`bash uninstall.sh 192.168.1.20:5555`); belirli bir ana ekranı geri açmak için `--enable PAKET`.
 Windows'ta: `adb uninstall com.ayhankorkmaz.loca`, kapattığın ana ekran varsa `adb shell pm enable PAKET`.
-
-Kurulumda başka bir ana ekranı kapattıysan (`--disable`), Loca'yı TV menüsünden kaldırmak TV'yi ana ekransız bırakabilir; o durumda Claude'u ya da `uninstall.sh`'yi kullan.
 
 ## Lisans
 

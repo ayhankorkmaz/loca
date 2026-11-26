@@ -69,6 +69,7 @@ import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.ayhankorkmaz.loca.BuildConfig
+import com.ayhankorkmaz.loca.data.AppsRepo
 import com.ayhankorkmaz.loca.data.DreamStyle
 import com.ayhankorkmaz.loca.data.I18n
 import com.ayhankorkmaz.loca.data.Markets
@@ -415,6 +416,17 @@ private fun DreamSection(st: Settings) {
     }
 }
 
+private fun openTvSettings(ctx: Context) {
+    runCatching { ctx.startActivity(Intent(AndroidSettings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
+/** Android'in kendi kaldırma onayını açar; kullanıcı vazgeçerse hiçbir şey olmaz. */
+private fun uninstallSelf(ctx: Context) {
+    runCatching {
+        ctx.startActivity(Intent(Intent.ACTION_DELETE, android.net.Uri.parse("package:" + ctx.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+}
+
 private fun openDreamSettings(ctx: Context) {
     val tries = listOf(AndroidSettings.ACTION_DREAM_SETTINGS, AndroidSettings.ACTION_DISPLAY_SETTINGS, AndroidSettings.ACTION_SETTINGS)
     for (a in tries) {
@@ -425,9 +437,16 @@ private fun openDreamSettings(ctx: Context) {
 @Composable
 private fun BackupSection(panoUrl: String?) {
     val s = I18n.s
+    val ctx = LocalContext.current
     var confirm by remember { mutableStateOf(false) }
     var done by remember { mutableIntStateOf(0) }
+    // Ekran her açıldığında yeniden bakılır: kullanıcı arada başka bir ana ekranı açmış olabilir.
+    val others = remember { AppsRepo.otherHomes(ctx) }
+    val disabled = remember { AppsRepo.disabledHomes(ctx) }
     Rows {
+        item { ValueRow(s.tvSettings, s.open) { openTvSettings(ctx) } }
+        item { Help(s.tvSettingsHelp) }
+        item { Spacer(Modifier.height(6.dp)) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.06f)).padding(16.dp)) {
@@ -444,6 +463,13 @@ private fun BackupSection(panoUrl: String?) {
             ValueRow(s.resetRow, when { done > 0 -> s.resetDone; confirm -> s.resetConfirm; else -> "" }) {
                 if (confirm) { Store.resetSettings(); confirm = false; done++ } else confirm = true
             }
+        }
+        item { Spacer(Modifier.height(6.dp)) }
+        if (others.isNotEmpty()) {
+            item { ValueRow(s.uninstallRow, "") { uninstallSelf(ctx) } }
+            item { Help(s.uninstallHelp) }
+        } else {
+            item { Help("⚠ " + s.uninstallBlocked(disabled.joinToString(", "))) }
         }
         item { Spacer(Modifier.height(10.dp)) }
         item { InfoRow(s.version, BuildConfig.VERSION_NAME) }

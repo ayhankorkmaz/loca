@@ -92,6 +92,28 @@ object AppsRepo {
         ctx.packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)
             .map { it.activityInfo.packageName }.toSet()
 
+    private val settingsFallbacks = setOf("com.android.settings", "com.android.tv.settings")
+
+    /** Loca dışında şu an açık olan ana ekranlar (Ayarlar'ın yedek ekranı sayılmaz). */
+    fun otherHomes(ctx: Context): List<String> =
+        homePackages(ctx).filter { it != ctx.packageName && it !in settingsFallbacks }
+
+    /** Kapatılmış (disable) ana ekran uygulamalarının adları: kurulumda kapatılmış olabilirler. */
+    fun disabledHomes(ctx: Context): List<String> {
+        val pm = ctx.packageManager
+        val flags = PackageManager.MATCH_DISABLED_COMPONENTS or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS
+        return pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), flags)
+            .map { it.activityInfo }
+            .filter { ai ->
+                ai.packageName != ctx.packageName && ai.packageName !in settingsFallbacks &&
+                    runCatching { pm.getApplicationEnabledSetting(ai.packageName) }.getOrNull().let {
+                        it == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER || it == PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    }
+            }
+            .map { runCatching { it.applicationInfo.loadLabel(pm).toString() }.getOrDefault(it.packageName) }
+            .distinct()
+    }
+
     private fun paletteBrand(bmp: android.graphics.Bitmap): Brand {
         val p = Palette.from(bmp).generate()
         val c = Color(p.getVibrantColor(p.getDominantColor(0xFF2A3F57.toInt())))
