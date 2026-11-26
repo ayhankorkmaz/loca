@@ -24,12 +24,25 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 
 ![Settings](docs/screenshots/settings-en.png)
 
-## Install
+## Install with Claude
+
+The easiest way: let an AI coding agent do it. With [Claude Code](https://claude.com/claude-code) (or another agent that can run commands on your computer), say:
+
+> Install Loca from https://github.com/ayhankorkmaz/loca on my Android TV as the home screen. The TV's IP is 192.168.1.20 and USB debugging is on.
+
+It downloads the APK, sets up ADB, connects to the TV, installs Loca and makes it your home screen. The steps it follows are in [CLAUDE.md](CLAUDE.md). You only do two things yourself:
+
+1. Turn on developer mode on the TV: **Settings > Device Preferences > About**, press **Build** 7 times, then **Developer options > USB debugging**.
+2. Accept the **"Allow USB debugging?"** dialog on the TV when it appears.
+
+Your computer and TV need to be on the same Wi-Fi. A chat-only assistant can't do this: it needs access to your computer's terminal.
+
+## Install by hand
 
 You need a computer with [ADB](https://developer.android.com/tools/releases/platform-tools) and the TV on the same network.
 
 1. On the TV: **Settings > Device Preferences > About**, press **Build** seven times to unlock developer options. Then **Developer options > USB debugging** (and **Network debugging** if your device shows it).
-2. Download `Loca-x.y.z.apk` from [Releases](../../releases) and put it next to `install.sh`, or build it yourself (below).
+2. Download `Loca.apk` and `install.sh` from [Releases](../../releases/latest) into the same folder, or build the APK yourself (below).
 3. Run (from the folder with the APK and `install.sh`):
 
 ```bash

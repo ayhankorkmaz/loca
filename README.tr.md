@@ -22,12 +22,25 @@ Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun ye
 - **Türkçe ve İngilizce.** Cihaz dilini izler ya da birini seçersin.
 - **Hesap yok, API anahtarı yok, takip yok.**
 
-## Kurulum
+## Claude ile kur
+
+En kolayı: kurulumu bir yapay zeka kod ajanına bırak. [Claude Code](https://claude.com/claude-code) (ya da bilgisayarında komut çalıştırabilen başka bir ajan) açıp şunu yaz:
+
+> https://github.com/ayhankorkmaz/loca adresindeki Loca'yı Android TV'me ana ekran olarak kur. TV'nin IP'si 192.168.1.20, USB hata ayıklama açık.
+
+APK'yı indirir, ADB'yi kurar, TV'ye bağlanır, Loca'yı kurup ana ekran yapar. İzlediği adımlar [CLAUDE.md](CLAUDE.md) içinde. Sana kalan iki iş var:
+
+1. TV'de geliştirici modunu aç: **Ayarlar > Cihaz Tercihleri > Hakkında**, **Derleme**'ye 7 kez bas, sonra **Geliştirici seçenekleri > USB hata ayıklama**.
+2. TV'de çıkan **"USB hata ayıklamaya izin verilsin mi?"** sorusunu onayla.
+
+Bilgisayar ve TV aynı Wi-Fi'de olmalı. Yalnız sohbet eden bir asistan bunu yapamaz, bilgisayarındaki terminale erişmesi gerekir.
+
+## Elle kurulum
 
 ADB kurulu bir bilgisayar ve aynı ağdaki TV gerekiyor.
 
 1. TV'de: **Ayarlar > Cihaz Tercihleri > Hakkında**, **Derleme**ye yedi kez bas, geliştirici seçenekleri açılır. Sonra **Geliştirici seçenekleri > USB hata ayıklama** (cihazda varsa **Ağ üzerinden hata ayıklama** da).
-2. [Releases](../../releases) sayfasından `Loca-x.y.z.apk` dosyasını indirip `install.sh`'nin yanına koy ya da kendin derle.
+2. [Releases](../../releases/latest) sayfasından `Loca.apk` ve `install.sh` dosyalarını aynı klasöre indir.
 3. APK ile `install.sh`'nin olduğu klasörde çalıştır:
 
 ```bash

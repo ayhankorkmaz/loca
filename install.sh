@@ -24,8 +24,8 @@ fi
 
 PKG=com.ayhankorkmaz.loca
 APK="${APK:-app/build/outputs/apk/release/app-release.apk}"
-[ -f "$APK" ] || APK=$(ls Loca-*.apk 2>/dev/null | head -1)
-[ -f "$APK" ] || { echo "APK not found. Build it (./gradlew assembleRelease) or put Loca-x.y.z.apk next to this script."; exit 1; }
+[ -f "$APK" ] || APK=$(ls Loca.apk Loca-*.apk 2>/dev/null | head -1)
+[ -f "$APK" ] || { echo "APK not found. Download Loca.apk from the releases page next to this script, or build it (./gradlew assembleRelease)."; exit 1; }
 
 adb connect "$STICK" >/dev/null
 A="adb -s $STICK"
