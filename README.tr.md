@@ -66,6 +66,28 @@ bash install.sh 192.168.1.20:5555 --disable com.spocky.projengmenu
 
 Derleme, veri kaynakları ve kodun haritası için [README.md](README.md).
 
+## Kaldırma
+
+**TV'den:** Ayarlar > Uygulamalar > Loca > Kaldır. HOME tuşu TV'nin kendi ana ekranına döner. Loca'daki ayarların ve notların uygulamayla birlikte silinir.
+
+**Claude ile:** [Claude Code](https://claude.com/claude-code)'a şunu olduğu gibi yapıştır:
+
+```text
+https://github.com/ayhankorkmaz/loca reposunu indir ve içindeki CLAUDE.md'deki "Removing Loca" adımlarına göre Loca'yı Android TV'mden tamamen kaldır. TV'yi Wi-Fi ağımda kendin bul. Kurulumda kapatılmış bir ana ekran varsa geri aç, ekran koruyucuyu varsayılana döndür, sonunda HOME tuşunun TV'nin kendi ana ekranını açtığını kontrol et ve neyi değiştirdiğini bana söyle.
+```
+
+**Elle:** `uninstall.sh` dosyasının olduğu klasörde (repoda ve [sürüm sayfasında](../../releases/latest) var):
+
+```bash
+bash uninstall.sh
+```
+
+TV'yi bulur, ekran koruyucuyu sıfırlar, başka ana ekran kalmayacaksa kapatılmış olanı geri açar, Loca'yı kaldırır ve ana ekrana döner.
+TV'yi bulamazsa adresi ver (`bash uninstall.sh 192.168.1.20:5555`); belirli bir ana ekranı geri açmak için `--enable PAKET`.
+Windows'ta: `adb uninstall com.ayhankorkmaz.loca`, kapattığın ana ekran varsa `adb shell pm enable PAKET`.
+
+Kurulumda başka bir ana ekranı kapattıysan (`--disable`), Loca'yı TV menüsünden kaldırmak TV'yi ana ekransız bırakabilir; o durumda Claude'u ya da `uninstall.sh`'yi kullan.
+
 ## Lisans
 
 MIT. Geliştirici: [Ayhan Korkmaz](https://x.com/ayhankorkmaz_).

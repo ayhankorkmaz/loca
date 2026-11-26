@@ -110,10 +110,25 @@ Code map: `ui/HomeScreen.kt` (home), `ui/SettingsScreen.kt` (TV settings), `pano
 
 ## Uninstall
 
-```bash
-adb shell pm enable com.spocky.projengmenu         # only if you disabled another launcher
-adb uninstall com.ayhankorkmaz.loca
+**On the TV:** Settings > Apps > Loca > Uninstall. HOME goes back to the TV's own home screen. Your Loca settings and notes are deleted with the app.
+
+**With Claude:** paste this into [Claude Code](https://claude.com/claude-code):
+
+```text
+Clone https://github.com/ayhankorkmaz/loca and completely remove Loca from my Android TV, following the "Removing Loca" steps in that repo's CLAUDE.md. Find the TV on my Wi-Fi yourself. If a home screen was turned off when Loca was installed, turn it back on, reset the screensaver to the default, then check that HOME opens the TV's own home screen and tell me what you changed.
 ```
+
+**By hand:** from the folder with `uninstall.sh` (it's in the repo and on the [releases page](../../releases/latest)):
+
+```bash
+bash uninstall.sh
+```
+
+It finds the TV, resets the screensaver, turns a disabled launcher back on if nothing else would be left, removes Loca and goes home.
+Add the address (`bash uninstall.sh 192.168.1.20:5555`) if it can't find the TV, or `--enable PACKAGE` to turn a specific launcher back on.
+On Windows: `adb uninstall com.ayhankorkmaz.loca`, plus `adb shell pm enable PACKAGE` for any launcher you disabled.
+
+If you disabled another launcher during install (`--disable`), removing Loca from the TV menu can leave the TV without a home screen; use Claude or `uninstall.sh` instead.
 
 ## License
 

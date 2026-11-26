@@ -61,9 +61,34 @@ The computer and the TV must be on the same network.
    the QR on the Board card opens the phone page for notes and backup. The name shown on screen can be set by
    pressing OK on the greeting line.
 
-### Updating and removing
-- Update: same install steps with the newer APK. `adb install -r` resets the default home app on some devices; run the `set-home-activity` line again.
-- Remove: `adb uninstall com.ayhankorkmaz.loca` (and `pm enable` anything you disabled).
+### Updating
+Same install steps with the newer APK. `adb install -r` resets the default home app on some devices; run the `set-home-activity` line again.
+
+## Removing Loca
+
+The user wants their TV back the way it was. Loca's settings and notes live inside the app and go away with it; nothing is stored elsewhere.
+On macOS/Linux, `bash uninstall.sh [ip:port]` does steps 3 to 6 below; still do steps 1, 2 and 7 yourself.
+On Windows, or to understand what happens, do them by hand:
+
+1. **Find and connect to the TV** exactly as in "Find the TV" and "Connect" above. If debugging was turned off after installing, ask the user to turn it back on.
+2. **Check Loca is there:** `adb shell pm list packages com.ayhankorkmaz.loca`. If it isn't, still do steps 3 to 6 and say so.
+3. **Screensaver:** if `adb shell settings get secure screensaver_components` mentions `com.ayhankorkmaz.loca`, run
+   `adb shell settings delete secure screensaver_components` (the device goes back to its default screensaver).
+4. **Home screens that were turned off.** List disabled packages: `adb shell pm list packages -d`, and for each one check whether it
+   is a home screen: `adb shell dumpsys package <pkg> | grep android.intent.category.HOME`. Common ones: `com.google.android.tvlauncher`
+   (Android TV), `com.google.android.apps.tv.launcherx` (Google TV), `com.spocky.projengmenu` (Projectivy), `com.amazon.tv.launcher` (Fire TV).
+   Also list enabled home screens: `adb shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.HOME`
+   (ignore `com.android.tv.settings` / `com.android.settings`, those are fallbacks).
+   - If no home screen other than Loca would be left: re-enable the disabled ones with `adb shell pm enable <pkg>`, without asking: otherwise the TV has no home screen.
+   - If another one is already enabled: show the user the disabled list and ask whether to turn any back on. The user may have disabled one on purpose.
+   Never uninstall or disable system packages while removing Loca.
+5. **Uninstall:** `adb uninstall com.ayhankorkmaz.loca`.
+6. **Go home:** `adb shell input keyevent HOME`. If the TV shows a "choose home app" dialog, tell the user to pick one with the remote.
+7. **Verify and report:** `adb shell dumpsys activity activities | grep mResumedActivity` should show the TV's own launcher (or take a screenshot with
+   `adb exec-out screencap -p > home.png`). Tell the user what you changed (screensaver reset, which launchers re-enabled, Loca removed) and that they can
+   turn off USB/network debugging in Developer options now. Then `adb disconnect`.
+
+Without a computer the user can also remove it on the TV: Settings > Apps > Loca > Uninstall. That works unless a home screen was disabled at install time; then they need steps 4 to 6 from a computer.
 
 ## Working on the code
 

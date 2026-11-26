@@ -27,7 +27,7 @@ APK="${APK:-app/build/outputs/apk/release/app-release.apk}"
 [ -f "$APK" ] || APK=$(ls Loca.apk Loca-*.apk 2>/dev/null | head -1)
 [ -f "$APK" ] || { echo "APK not found. Download Loca.apk from the releases page next to this script, or build it (./gradlew assembleRelease)."; exit 1; }
 
-adb connect "$STICK" >/dev/null
+case "$STICK" in *:*) adb connect "$STICK" >/dev/null ;; esac
 A="adb -s $STICK"
 $A get-state >/dev/null || { echo "Can't reach $STICK. Is the TV on and is USB/network debugging enabled?"; exit 1; }
 
