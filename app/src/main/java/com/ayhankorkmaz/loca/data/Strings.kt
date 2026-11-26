@@ -115,6 +115,7 @@ interface Strings {
     val tvSettings: String
     val homeKeyRow: String
     val homeKeyHelp: String
+    val resetHelp: String
     val tvSettingsHelp: String
     val uninstallRow: String
     val uninstallHelp: String
@@ -264,18 +265,19 @@ object Tr : Strings {
     override val h24 = "24 saat"
     override val h12 = "12 saat (ÖÖ/ÖS)"
     override val backupHelp = "Ayarlarını telefondan yedekle: QR'ı okut, Pano sayfasının en altındaki Yedek bölümünden indir ya da geri yükle."
-    override val resetRow = "Varsayılanlara dön"
+    override val resetRow = "Loca ayarlarını sıfırla"
     override val resetConfirm = "Emin misin? Bir daha bas."
     override val resetDone = "Ayarlar sıfırlandı"
     override val version = "Sürüm"
     override val developer = "Geliştirici"
     override val source = "Kaynak kod"
     override val tvSettings = "TV ayarları"
-    override val homeKeyRow = "HOME tuşu servisi"
-    override val homeKeyHelp = "Loca, HOME tuşunu \"Loca: HOME tuşu\" erişilebilirlik servisiyle yakalar; TV'nin kendi ana ekranı kapatılmaz, Loca kalkınca o geri gelir. Servis ekrandaki hiçbir şeyi okumaz. Kapalıysa HOME TV'nin kendi ana ekranını açar: Tamam'a bas, erişilebilirlik ayarlarından aç."
+    override val homeKeyRow = "⚠ HOME tuşu Loca'yı açmıyor"
+    override val homeKeyHelp = "\"Loca: HOME tuşu\" servisi kapalı, bu yüzden HOME TV'nin kendi ana ekranına gidiyor. Tamam'a bas, açılan erişilebilirlik ayarlarında \"Loca: HOME tuşu\"nu aç."
+    override val resetHelp = "Ad, uygulama sırası ve gizlenenler, kartlar, sloganlar, dil, birimler ve ekran koruyucu ilk hâline döner. Pano notu kalır, Loca kurulu kalır."
     override val tvSettingsHelp = "Android'in kendi ayarları: ağ, ses, ekran, uygulamalar, geliştirici seçenekleri."
     override val uninstallRow = "Loca'yı kaldır"
-    override val uninstallHelp = "Android onay isteyecek. Loca kalkınca HOME tuşu TV'nin diğer ana ekranına döner; ayarların ve notların silinir."
+    override val uninstallHelp = "Android onay isteyecek. Loca kalkınca HOME tuşu TV'nin kendi ana ekranına döner; ayarların ve notların silinir."
     override fun uninstallBlocked(disabled: String) =
         "Loca şu an TV'deki tek ana ekran" + (if (disabled.isNotEmpty()) " ($disabled kapalı)" else "") +
             ". Buradan kaldırırsan TV ana ekransız kalır. Bilgisayardan kaldır: github.com/ayhankorkmaz/loca > Kaldırma."
@@ -427,18 +429,19 @@ object En : Strings {
     override val h24 = "24-hour"
     override val h12 = "12-hour (AM/PM)"
     override val backupHelp = "Back up your settings from your phone: scan the QR and use the Backup section at the bottom of the Board page."
-    override val resetRow = "Reset to defaults"
+    override val resetRow = "Reset Loca settings"
     override val resetConfirm = "Sure? Press again."
     override val resetDone = "Settings reset"
     override val version = "Version"
     override val developer = "Developer"
     override val source = "Source code"
     override val tvSettings = "TV settings"
-    override val homeKeyRow = "HOME button service"
-    override val homeKeyHelp = "Loca catches the HOME button with the \"Loca: HOME button\" accessibility service, so the TV's own home screen stays on and comes back when Loca is removed. The service reads nothing on screen. If it's off, HOME opens the TV's own home screen: press OK and turn it on in accessibility settings."
+    override val homeKeyRow = "⚠ HOME doesn't open Loca"
+    override val homeKeyHelp = "The \"Loca: HOME button\" service is off, so HOME goes to the TV's own home screen. Press OK and turn on \"Loca: HOME button\" in the accessibility settings that open."
+    override val resetHelp = "Name, app order and hidden apps, cards, slogans, language, units and screensaver go back to how they were at install. The board note and Loca itself stay."
     override val tvSettingsHelp = "Android's own settings: network, sound, display, apps, developer options."
     override val uninstallRow = "Uninstall Loca"
-    override val uninstallHelp = "Android will ask to confirm. HOME then goes to the TV's other home screen; your Loca settings and notes are deleted."
+    override val uninstallHelp = "Android will ask to confirm. HOME then goes back to the TV's own home screen; your Loca settings and notes are deleted."
     override fun uninstallBlocked(disabled: String) =
         "Loca is the only home screen on this TV" + (if (disabled.isNotEmpty()) " ($disabled is disabled)" else "") +
             ". Removing it here would leave the TV without one. Remove it from a computer: github.com/ayhankorkmaz/loca > Uninstall."

@@ -15,8 +15,8 @@ android {
         applicationId = "com.ayhankorkmaz.loca"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.9.2"
+        versionCode = 12
+        versionName = "0.9.3"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/ayhankorkmaz/loca\"")
     }
 

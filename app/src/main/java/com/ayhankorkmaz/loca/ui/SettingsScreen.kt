@@ -445,13 +445,16 @@ private fun BackupSection(panoUrl: String?) {
     val disabled = remember { AppsRepo.disabledHomes(ctx) }
     val homeKeyOn = remember { com.ayhankorkmaz.loca.home.HomeKeyService.isEnabled(ctx) }
     Rows {
-        item {
-            ValueRow(s.homeKeyRow, if (homeKeyOn) s.on else s.off) {
-                runCatching { ctx.startActivity(Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        // Yalnız sorun varken: servis kapalı ve HOME'u tutan başka bir ana ekran açık. Normalde bu satır hiç görünmez.
+        if (!homeKeyOn && others.isNotEmpty()) {
+            item {
+                ValueRow(s.homeKeyRow, s.open) {
+                    runCatching { ctx.startActivity(Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                }
             }
+            item { Help(s.homeKeyHelp) }
+            item { Spacer(Modifier.height(6.dp)) }
         }
-        item { Help(s.homeKeyHelp) }
-        item { Spacer(Modifier.height(6.dp)) }
         item { ValueRow(s.tvSettings, s.open) { openTvSettings(ctx) } }
         item { Help(s.tvSettingsHelp) }
         item { Spacer(Modifier.height(6.dp)) }
@@ -472,6 +475,7 @@ private fun BackupSection(panoUrl: String?) {
                 if (confirm) { Store.resetSettings(); confirm = false; done++ } else confirm = true
             }
         }
+        item { Help(s.resetHelp) }
         item { Spacer(Modifier.height(6.dp)) }
         if (others.isNotEmpty()) {
             item { ValueRow(s.uninstallRow, "") { uninstallSelf(ctx) } }
