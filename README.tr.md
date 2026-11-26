@@ -30,7 +30,7 @@ En kolayı: kurulumu bir yapay zeka kod ajanına bırak. [Claude Code](https://c
 https://github.com/ayhankorkmaz/loca reposunu indir ve içindeki CLAUDE.md'ye göre Loca'yı Android TV'me ana ekran olarak kur. TV'yi Wi-Fi ağımda kendin bul, TV'de benim yapmam gerekenleri söyle.
 ```
 
-TV'ni ağda kendisi bulur, APK'yı indirir, ADB'yi kurar, Loca'yı kurup ana ekran yapar. İzlediği adımlar [CLAUDE.md](CLAUDE.md) içinde. Sana kalan iki iş var:
+TV'ni ağda kendisi bulur, APK'yı indirir, ADB'yi kurar, Loca'yı kurup ana ekran yapar. Android TV 11 ve sonrasında (Mi TV Stick 4K dahil) TV'nin kendi ana ekranı açık kaldıkça HOME tuşu ona gider; bu yüzden kapatılır. Loca'yı kaldırınca geri açılır ve TV tam eskisi gibi olur. İzlediği adımlar [CLAUDE.md](CLAUDE.md) içinde. Sana kalan iki iş var:
 
 1. TV'de geliştirici modunu aç: **Ayarlar > Cihaz Tercihleri > Hakkında**, **Derleme**'ye 7 kez bas, sonra **Geliştirici seçenekleri > USB hata ayıklama**.
 2. TV'de çıkan **"USB hata ayıklamaya izin verilsin mi?"** sorusunu onayla.
@@ -49,7 +49,7 @@ ADB kurulu bir bilgisayar ve aynı ağdaki TV gerekiyor.
 bash install.sh 192.168.1.20:5555
 ```
 
-TV'nin IP adresini kullan (Ayarlar > Ağ). Adres vermezsen betik cihazı ağda arar. APK'yı kurar, takvim ve kullanım izinlerini verir, Loca'yı ana ekran ve ekran koruyucu yapar. İlk seferde TV'de çıkan "USB hata ayıklamaya izin verilsin mi?" sorusunu onayla.
+TV'nin IP adresini kullan (Ayarlar > Ağ). Adres vermezsen betik cihazı ağda arar. APK'yı kurar, takvim ve kullanım izinlerini verir, Loca'yı ana ekran ve ekran koruyucu yapar, sonra HOME'a basıp kontrol eder. TV'nin kendi ana ekranı hâlâ açılıyorsa (Android TV 11+ açık kaldıkça böyle yapar) onu kapatır ve söyler; `uninstall.sh` geri açar. Bunu istemezsen `--keep-launcher`. İlk seferde TV'de çıkan "USB hata ayıklamaya izin verilsin mi?" sorusunu onayla.
 
 HOME tuşu hâlâ başka bir launcher'ı açıyorsa onu kapat:
 
@@ -68,7 +68,9 @@ Derleme, veri kaynakları ve kodun haritası için [README.md](README.md).
 
 ## Kaldırma
 
-**TV'den:** ⚙ Ayarlar (uygulama satırının sonunda) > **Sistem ve yedek** > **Loca'yı kaldır**, sonra onayla. HOME tuşu TV'nin diğer ana ekranına döner. Loca'daki ayarların ve notların uygulamayla birlikte silinir. Loca TV'de kalan tek ana ekransa (kurulumda başka biri kapatılmışsa) bu düğmenin yerinde uyarı görünür; aşağıdaki yollardan birini kullan.
+TV'yi tam eski hâline döndürmek için Claude'u ya da `uninstall.sh`'yi kullan: TV'nin kendi ana ekranını geri açar, ekran koruyucuyu sıfırlar.
+
+**TV'den:** ⚙ Ayarlar (uygulama satırının sonunda) > **Sistem ve yedek** > **Loca'yı kaldır**, sonra onayla. Bu düğme yalnız başka bir ana ekran açıkken görünür. Android TV 11+'da TV'nin kendi ana ekranı kurulumda kapatıldığı için orada uyarı görürsün: onu geri açmak için bilgisayar gerekir. Loca'daki ayarların ve notların uygulamayla birlikte silinir.
 
 **Claude ile:** [Claude Code](https://claude.com/claude-code)'a şunu olduğu gibi yapıştır:
 
