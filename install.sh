@@ -4,10 +4,11 @@
 #   ./install.sh                         find the device on the network (mDNS) and install
 #   ./install.sh 192.168.1.20:5555       use this address
 #   ./install.sh --disable com.spocky.projengmenu   also disable another launcher
-#   ./install.sh --keep-launcher                    never disable the launcher that holds HOME (Loca may then not open on HOME)
+#   ./install.sh --keep-launcher                    never disable a launcher, even if the HOME service doesn't work
 # Note: every (re)install resets Android's default home app; step 5 sets it back.
-# On many Android TV 11+ devices (Mi TV Stick 4K included) HOME always opens the stock home screen while it is enabled.
-# Step 5 checks what HOME really opens and, if it isn't Loca, disables that launcher. uninstall.sh turns it back on.
+# On Android TV 11+ (Mi TV Stick 4K included) HOME always opens the stock home screen while it is enabled. Step 5 turns on
+# Loca's "HOME button" accessibility service, which opens Loca instead, so the stock home screen stays on and removing Loca
+# restores the TV. Only if that doesn't work on a device does it fall back to disabling the launcher that holds HOME.
 set -e
 cd "$(dirname "$0")"
 
@@ -49,6 +50,7 @@ if [ -n "$DISABLE" ]; then
   $A shell pm disable-user --user 0 "$DISABLE" && echo "  disabled (undo: adb shell pm enable $DISABLE)"
 fi
 echo "5/6 Home app"
+SVC=$PKG/.home.HomeKeyService
 set_home() {
   $A shell cmd package set-home-activity $PKG/.MainActivity >/dev/null 2>&1 || true
   $A shell cmd role add-role-holder android.app.role.HOME $PKG >/dev/null 2>&1 || true
@@ -59,11 +61,34 @@ home_now() {
   $A shell dumpsys activity activities | tr -d '\r' | grep -m1 mResumedActivity | grep -o 'u0 [^/ ]*' | cut -d' ' -f2
 }
 set_home
+# Android TV 11+ sends HOME to its own home screen while that is enabled. Instead of switching it off,
+# Loca's "HOME button" accessibility service opens Loca. It reads nothing on screen.
+CUR=$($A shell settings get secure enabled_accessibility_services | tr -d '\r')
+case "$CUR" in
+  *"$SVC"*|*"$PKG/com.ayhankorkmaz.loca.home.HomeKeyService"*) ;;
+  ""|null) $A shell settings put secure enabled_accessibility_services "$SVC" ;;
+  *) $A shell settings put secure enabled_accessibility_services "$CUR:$SVC" ;;
+esac
+$A shell settings put secure accessibility_enabled 1
+echo "  HOME button service on (Settings > Accessibility > Loca: HOME button)"
+# Older Loca versions switched the TV's own home screen off; turn it back on so removing Loca restores the TV.
+for p in com.google.android.tvlauncher com.google.android.apps.tv.launcherx; do
+  if $A shell pm list packages -d | tr -d '\r' | grep -qx "package:$p"; then
+    $A shell pm enable "$p" >/dev/null && echo "  turned the TV's own home screen back on ($p)"
+  fi
+done
+# Wait until Android has actually started the service (can take a few seconds after it's switched on).
+for i in $(seq 15); do
+  $A shell dumpsys accessibility | tr -d '\r' | grep -q "Bound services:.*Loca" && break
+  sleep 1
+done
+# Start from Loca, then press HOME: this is what the user will do. (Pressing HOME while the TV's own home screen is
+# already in front changes nothing on screen, so the check would be meaningless.)
+$A shell am start -n $PKG/.MainActivity >/dev/null 2>&1; sleep 2
 NOW=$(home_now)
 if [ "$NOW" != "$PKG" ] && [ -n "$NOW" ] && [ "$KEEP" = 0 ] && [ "$NOW" != "com.android.tv.settings" ]; then
-  echo "  HOME still opens $NOW: this Android TV keeps the HOME button on it while it is enabled."
-  $A shell pm disable-user --user 0 "$NOW" >/dev/null && echo "  disabled $NOW so Loca can be the home screen."
-  echo "  It comes back when you remove Loca with uninstall.sh (or: adb shell pm enable $NOW)."
+  echo "  HOME still opens $NOW, the service didn't take over on this device. Switching $NOW off instead."
+  $A shell pm disable-user --user 0 "$NOW" >/dev/null && echo "  disabled $NOW (uninstall.sh turns it back on; or: adb shell pm enable $NOW)"
   set_home
   NOW=$(home_now)
 fi

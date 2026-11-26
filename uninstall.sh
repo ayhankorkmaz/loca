@@ -51,6 +51,14 @@ else
   echo "  not Loca's, left as is"
 fi
 
+echo "   HOME button service"
+CUR=$(sh settings get secure enabled_accessibility_services)
+NEW=$(echo "$CUR" | tr ':' '\n' | grep -v "^$PKG/" | paste -sd: -)
+if [ "$NEW" != "$CUR" ]; then
+  if [ -z "$NEW" ]; then sh settings delete secure enabled_accessibility_services >/dev/null; else sh settings put secure enabled_accessibility_services "$NEW"; fi
+  echo "  removed from accessibility services"
+fi
+
 echo "3/5 Other home screens"
 if [ -n "$ENABLE" ]; then
   sh pm enable "$ENABLE" && echo "  enabled $ENABLE"

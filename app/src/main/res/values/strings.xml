@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_key_label">Loca: HOME button</string>
+    <string name="home_key_desc">Opens Loca when you press HOME, without switching off the TV\'s own home screen. Loca does not read anything on your screen; it only notices when the TV\'s own home screen comes to the front.</string>
+</resources>

@@ -443,7 +443,15 @@ private fun BackupSection(panoUrl: String?) {
     // Ekran her açıldığında yeniden bakılır: kullanıcı arada başka bir ana ekranı açmış olabilir.
     val others = remember { AppsRepo.otherHomes(ctx) }
     val disabled = remember { AppsRepo.disabledHomes(ctx) }
+    val homeKeyOn = remember { com.ayhankorkmaz.loca.home.HomeKeyService.isEnabled(ctx) }
     Rows {
+        item {
+            ValueRow(s.homeKeyRow, if (homeKeyOn) s.on else s.off) {
+                runCatching { ctx.startActivity(Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            }
+        }
+        item { Help(s.homeKeyHelp) }
+        item { Spacer(Modifier.height(6.dp)) }
         item { ValueRow(s.tvSettings, s.open) { openTvSettings(ctx) } }
         item { Help(s.tvSettingsHelp) }
         item { Spacer(Modifier.height(6.dp)) }

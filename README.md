@@ -17,6 +17,7 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 - **Calendar.** Today's remaining events and tomorrow's, from the Google account on the device.
 - **Family board.** Scan the QR with your phone, write a note, and it pops up on the TV. Works only on your home Wi-Fi, protected by a code.
 - **Screensaver.** Public-domain paintings (Van Gogh, Hokusai, Monet, Osman Hamdi Bey...) or a quiet drifting clock.
+- **HOME without hacks.** On Android TV 11+ Loca takes the HOME button through a small accessibility service instead of switching off the TV's own home screen, so uninstalling puts everything back.
 - **Settings on the TV.** ⚙ Settings sits at the end of the app row: order, hide, home-screen cards, slogans, language, °C/°F, 12/24h, screensaver, plus a shortcut to Android's own TV settings (the Mi remote has no settings button).
 - **Backup.** Download your settings as JSON from your phone and restore them after a reset.
 - **Turkish and English.** Follows the device language, or pick one.
@@ -32,7 +33,7 @@ The easiest way: let an AI coding agent do it. With [Claude Code](https://claude
 Clone https://github.com/ayhankorkmaz/loca and install Loca on my Android TV as the home screen, following the CLAUDE.md in that repo. Find the TV on my Wi-Fi yourself and tell me what I need to do on the TV.
 ```
 
-It finds your TV on the network, downloads the APK, sets up ADB, connects, installs Loca and makes it your home screen. On Android TV 11 and later (the Mi TV Stick 4K included) the TV's own home screen keeps the HOME button while it's on, so it gets switched off; removing Loca switches it back on and the TV is exactly as before. The steps it follows are in [CLAUDE.md](CLAUDE.md). You only do two things yourself:
+It finds your TV on the network, downloads the APK, sets up ADB, connects, installs Loca and makes it your home screen. On Android TV 11 and later (the Mi TV Stick 4K included) the TV's own home screen normally keeps the HOME button. Loca doesn't switch it off: a small accessibility service, **Loca: HOME button**, opens Loca when you press HOME. It reads nothing on screen. Remove Loca and the TV is exactly as it was.
 
 1. Turn on developer mode on the TV: **Settings > Device Preferences > About**, press **Build** 7 times, then **Developer options > USB debugging**.
 2. Accept the **"Allow USB debugging?"** dialog on the TV when it appears.
@@ -51,7 +52,7 @@ You need a computer with [ADB](https://developer.android.com/tools/releases/plat
 bash install.sh 192.168.1.20:5555
 ```
 
-Use your TV's IP address (Settings > Network). Without an address the script tries to find the device on the network. The script installs the APK, grants calendar and usage permissions, sets Loca as the home app and the screensaver, then presses HOME to check. If the TV's own home screen still answers (Android TV 11+ does this while it's enabled), the script disables it and tells you; `uninstall.sh` turns it back on. Use `--keep-launcher` to skip that.
+Use your TV's IP address (Settings > Network). Without an address the script tries to find the device on the network. The script installs the APK, grants calendar and usage permissions, sets Loca as the home app and the screensaver, turns on the **Loca: HOME button** accessibility service, then presses HOME to check that Loca opens. The TV's own home screen stays on. Only on a device where the service can't take over does the script switch that home screen off instead (`--keep-launcher` prevents it); `uninstall.sh` turns it back on.
 
 Accept the "Allow USB debugging?" prompt on the TV the first time.
 
@@ -110,9 +111,7 @@ Code map: `ui/HomeScreen.kt` (home), `ui/SettingsScreen.kt` (TV settings), `pano
 
 ## Uninstall
 
-To get the TV back exactly as it was, use Claude or `uninstall.sh`: they turn the TV's own home screen back on and reset the screensaver.
-
-**On the TV:** ⚙ Settings (end of the app row) > **System & backup** > **Uninstall Loca**, then confirm. This only appears when another home screen is still on. On Android TV 11+ the TV's own home screen was switched off at install, so you'll see a warning there instead: only a computer can switch it back on.
+**On the TV:** ⚙ Settings (end of the app row) > **System & backup** > **Uninstall Loca**, then confirm. HOME goes back to the TV's own home screen and the TV is as it was. (On TVs set up with Loca 0.9.1 or older, the TV's own home screen was switched off at install; there you'll see a warning instead of the button. Run `bash install.sh` once to update, or remove Loca with Claude or `uninstall.sh`.)
 
 **With Claude:** paste this into [Claude Code](https://claude.com/claude-code):
 

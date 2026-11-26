@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_key_label">Loca: HOME tuşu</string>
+    <string name="home_key_desc">HOME tuşuna basınca TV\'nin kendi ana ekranını kapatmadan Loca\'yı açar. Loca ekrandaki hiçbir şeyi okumaz; yalnız TV\'nin kendi ana ekranı öne geldiğinde fark eder.</string>
+</resources>
