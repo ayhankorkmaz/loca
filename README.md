@@ -25,6 +25,16 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 
 ![Settings](docs/screenshots/settings-en.png)
 
+## On a real Mi TV Stick 4K
+
+Straight from the TV (screen captures, Turkish UI). The board's QR code is blurred.
+
+<img src="docs/screenshots/tv/home-tr.png" alt="Loca on a Mi TV Stick 4K" width="100%">
+
+<img src="docs/screenshots/tv/settings-apps.png" width="49%"> <img src="docs/screenshots/tv/settings-home.png" width="49%">
+<img src="docs/screenshots/tv/settings-screensaver.png" width="49%"> <img src="docs/screenshots/tv/settings-language.png" width="49%">
+<img src="docs/screenshots/tv/settings-system.png" width="49%"> <img src="docs/screenshots/tv/screensaver.png" width="49%">
+
 ## Before you install
 
 Loca is a hobby project, shared as is. Please read this first.

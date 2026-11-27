@@ -23,6 +23,16 @@ Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun ye
 - **Türkçe ve İngilizce.** Cihaz dilini izler ya da birini seçersin.
 - **Hesap yok, API anahtarı yok, takip yok.**
 
+## Gerçek cihazda (Mi TV Stick 4K)
+
+Doğrudan TV'den alınmış ekran görüntüleri. Pano QR kodu bulanıklaştırıldı.
+
+<img src="docs/screenshots/tv/home-tr.png" alt="Mi TV Stick 4K'de Loca" width="100%">
+
+<img src="docs/screenshots/tv/settings-apps.png" width="49%"> <img src="docs/screenshots/tv/settings-home.png" width="49%">
+<img src="docs/screenshots/tv/settings-screensaver.png" width="49%"> <img src="docs/screenshots/tv/settings-language.png" width="49%">
+<img src="docs/screenshots/tv/settings-system.png" width="49%"> <img src="docs/screenshots/tv/screensaver.png" width="49%">
+
 ## Kurmadan önce
 
 Loca bir hobi projesi ve olduğu gibi paylaşılıyor. Lütfen önce bunu oku.
