@@ -27,7 +27,7 @@ The stock launcher is a wall of ads and rows you never asked for. Loca replaces 
 
 ## On a real Mi TV Stick 4K
 
-Straight from the TV (screen captures, Turkish UI). The board's QR code is blurred.
+Straight from the TV (screen captures, Turkish UI).
 
 <img src="docs/screenshots/tv/home-tr.png" alt="Loca on a Mi TV Stick 4K" width="100%">
 

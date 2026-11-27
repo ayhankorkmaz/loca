@@ -25,7 +25,7 @@ Cihazın kendi ana ekranı reklam ve istemediğin satırlarla dolu. Loca onun ye
 
 ## Gerçek cihazda (Mi TV Stick 4K)
 
-Doğrudan TV'den alınmış ekran görüntüleri. Pano QR kodu bulanıklaştırıldı.
+Doğrudan TV'den alınmış ekran görüntüleri.
 
 <img src="docs/screenshots/tv/home-tr.png" alt="Mi TV Stick 4K'de Loca" width="100%">
 
